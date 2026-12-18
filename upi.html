@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>API Validation</title>
+</head>
+
+<body>
+
+    <h1>Email Search Using API</h1>
+
+    <input type="email" id="email" placeholder="Enter Email">
+
+    <button onclick="checkEmail()">Check Email</button>
+
+    <h3 id="output"></h3>
+
+    <script>
+
+        async function checkEmail() {
+
+            let email = document.getElementById("email").value.trim();
+
+            if (email === "") {
+
+                alert("Please enter email");
+                return;
+
+            }
+
+            try {
+
+                let response = await fetch(
+                    "https://jsonplaceholder.typicode.com/users"
+                );
+
+                if (!response.ok) {
+                    throw new Error("API request failed");
+                }
+
+                let users = await response.json();
+
+                let user = users.find(function (item) {
+
+                    return item.email.toLowerCase() === email.toLowerCase();
+
+                });
+
+                if (user) {
+
+                    document.getElementById("output").innerHTML =
+                        "Email Found: " + user.name;
+
+                }
+                else {
+
+                    document.getElementById("output").innerHTML =
+                        "Email Not Found";
+
+                }
+
+            }
+            catch (error) {
+
+                document.getElementById("output").innerHTML =
+                    "Error: " + error.message;
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
